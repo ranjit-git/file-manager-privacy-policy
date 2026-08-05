@@ -62,4 +62,4 @@ We may update this Privacy Policy from time to time to reflect changes in our pr
 
 ## 7. Contact Us
 
-If you have any questions or concerns about this Privacy Policy or our practices regarding your data, please contact the development team or refer to the support channels provided in the app store listing.
+If you have any questions or concerns about this Privacy Policy or our practices regarding your data, please contact **pahan.ranjit.0201@gmail.com**
