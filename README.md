@@ -24,13 +24,22 @@ The app features an "App Manager" that allows you to view and backup installed a
 
 ---
 
-## 2. Third-Party Services (Crashlytics)
+## 2. Third-Party Services, Analytics, and Advertising
 
-While we do not collect personal data, we use a third-party service, **Google Firebase Crashlytics**, to monitor app stability and identify bugs.
+While we do not collect personal data directly, we use third-party services that may collect anonymous data to help us monitor app stability, improve performance, and serve advertisements.
 
+### A. Crash Reporting
+We use **Google Firebase Crashlytics** to monitor app stability and identify bugs.
 * **What is collected:** If the app crashes, Crashlytics automatically collects anonymous crash reports. This may include non-personally identifiable information such as your device model, operating system version, the time of the crash, and technical logs detailing the state of the app when the error occurred.
 * **Why we use it:** This diagnostic data is strictly used to help us fix bugs, optimize performance, and improve the overall reliability of the application.
-* **More Information:** You can learn more about how Google handles this data by reviewing the [Google Privacy Policy](https://policies.google.com/privacy).
+
+### B. Advertising ID
+Our application declares the use of the Android **Advertising ID**.
+* **What is collected:** The Advertising ID is a unique, user-resettable ID for advertising and analytics provided by Google Play Services.
+* **Why we use it:** We use the Advertising ID strictly for app analytics and to serve advertisements.
+* **User Control:** You can reset your Advertising ID or opt-out of personalized ads at any time through your Android device settings (Settings > Google > Ads).
+
+**More Information:** You can learn more about how Google handles this data by reviewing the [Google Privacy Policy](https://policies.google.com/privacy).
 
 ---
 
@@ -38,13 +47,13 @@ While we do not collect personal data, we use a third-party service, **Google Fi
 
 We **do not** sell, trade, rent, or otherwise share your personal information or local files with third parties. 
 
-Because Smart File Manager operates entirely offline (with the exception of anonymous crash reporting), your personal files remain completely under your control and on your device.
+Because Smart File Manager operates entirely offline (with the exception of anonymous crash reporting and advertising identifiers), your personal files remain completely under your control and on your device.
 
 ---
 
 ## 4. Security of Your Information
 
-We prioritize the security of your data. The application is built using secure Android APIs and modern development practices to ensure that your files are handled safely. However, please remember that no method of electronic storage or transmission over the internet (such as crash reports) is 100% secure.
+We prioritize the security of your data. The application is built using secure Android APIs and modern development practices to ensure that your files are handled safely. However, please remember that no method of electronic storage or transmission over the internet is 100% secure.
 
 ---
 
