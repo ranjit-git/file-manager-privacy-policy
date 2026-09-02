@@ -22,16 +22,21 @@ The app features an "App Manager" that allows you to view and backup installed a
 * **Why we need it:** We query the list of applications installed on your device to display them in the App Manager and facilitate the backup/extraction process.
 * **How it is used:** This data is used solely within the app on your local device. We do not transmit or share your installed app list with anyone.
 
+### C. Secure Vault (Local Encryption)
+The app provides a "Secure Vault" feature to help you protect sensitive files with a PIN.
+* **How it works:** Files moved to the Vault are encrypted locally on your device using Android's Keystore system. We do not store your PIN, nor do we have access to your encrypted files or a backdoor to decrypt them. 
+* **Data Loss Warning:** Because this encryption is strictly local and secure, **if you forget your PIN, your encrypted files cannot be recovered by us or anyone else**. Uninstalling the app, resetting the Vault, or clearing the app's data may also permanently delete the Vault's encryption keys, resulting in the permanent loss of the vaulted files.
+
 ---
 
 ## 2. Third-Party Services, Analytics, and Advertising
 
 While we do not collect personal data directly, we use third-party services that may collect anonymous data to help us monitor app stability, improve performance, and serve advertisements.
 
-### A. Crash Reporting
-We use **Google Firebase Crashlytics** to monitor app stability and identify bugs.
-* **What is collected:** If the app crashes, Crashlytics automatically collects anonymous crash reports. This may include non-personally identifiable information such as your device model, operating system version, the time of the crash, and technical logs detailing the state of the app when the error occurred.
-* **Why we use it:** This diagnostic data is strictly used to help us fix bugs, optimize performance, and improve the overall reliability of the application.
+### A. Analytics and Crash Reporting
+We use **Google Analytics for Firebase** and **Firebase Crashlytics** to monitor app usage, track stability, and identify bugs.
+* **What is collected:** If the app crashes, Crashlytics automatically collects anonymous crash reports. Analytics collects basic app interaction data (such as which screens are visited) and a unique installation ID. This includes non-personally identifiable information such as your device model, operating system version, and technical logs detailing the state of the app when an error occurred.
+* **Why we use it:** This diagnostic and usage data is strictly used to help us fix bugs, optimize performance, and understand how users interact with the app to improve the overall experience.
 
 ### B. Advertising ID
 Our application declares the use of the Android **Advertising ID**.
