@@ -1,7 +1,7 @@
 # Privacy Policy for Smart File Manager
 
 **Effective Date:** November 14, 2026  
-**Last Updated:** November 14, 2026
+**Last Updated:** November 29, 2026
 
 Thank you for choosing to use Smart File Manager ("we", "us", or "our"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains what information our application collects, how we use it, and what rights you have in relation to it.
 
@@ -17,28 +17,28 @@ To provide these features, our application requests specific device permissions:
 
 ### A. All Files Access (`MANAGE_EXTERNAL_STORAGE`, `READ/WRITE_EXTERNAL_STORAGE`)
 To function as a complete file manager on Android 11+ and legacy versions, the app requires broad storage management permissions.
-* **Why we need it:** This permission allows the app to scan, categorize (Images, Videos, Audio, Documents, Archives, APKs), move, copy, rename, delete, compress/extract (ZIP, RAR, 7Z, TAR), and clean junk files across internal storage, SD cards, and connected USB OTG drives.
+* **Why we need it:** This permission allows the app to scan, categorize (Images, Videos, Audio, Documents, Archives, APKs), move, copy, rename, delete, compress/extract ZIP archives, and clean junk files across internal storage, SD cards, and connected USB OTG drives.
 * **How it is used:** All file indexing and management occurs **100% offline and locally**. Your files never leave your device.
 
-### B. Installed Applications (`QUERY_ALL_PACKAGES`, `REQUEST_DELETE_PACKAGES`)
-The app features an "App Manager" that allows you to view installed applications, inspect storage consumption, backup APKs, and prompt for uninstallation.
-* **Why we need it:** We query your device's package manager to display installed applications, analyze their storage footprint, and facilitate local APK extraction.
-* **How it is used:** App list data is processed entirely on-device and is never tracked, recorded, or shared with external servers.
+### B. Installed Applications & APK Management (`QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES`, `REQUEST_DELETE_PACKAGES`)
+The app features an "App Manager" and "APK Manager" that allow you to view installed applications, inspect storage consumption, back up APKs, install local APK files, and prompt for uninstallation.
+* **Why we need it:** We query your device's package manager to display installed applications, analyze their storage footprint, and facilitate local APK extraction, while install and delete permissions allow you to launch Android's system package installer or uninstaller for selected apps.
+* **How it is used:** App list and APK data are processed entirely on-device and are never tracked, recorded, or shared with external servers.
 
-### C. Secure Vault (Hardware-Backed Local Encryption)
+### C. Secure Vault (Android Keystore Local Encryption)
 The app includes a "Secure Vault" feature to protect sensitive files behind a PIN.
-* **How it works:** Files moved to the Secure Vault are encrypted locally using AES-256 GCM encryption anchored by Android's hardware-backed Keystore system.
+* **How it works:** Files moved to the Secure Vault are encrypted locally using AES-GCM encryption managed by Android Keystore (hardware-backed where supported by your device).
 * **Zero-Knowledge Architecture:** We do not possess your PIN, nor do we have access to your encrypted files or a master recovery backdoor.
 * **Data Loss Warning:** Because encryption is strictly local and secure, **if you forget your PIN, your encrypted files cannot be recovered by us or anyone else**. Uninstalling the app, resetting the Vault, or clearing app storage data permanently deletes the local decryption keys, resulting in the permanent loss of vaulted files.
 
 ### D. Local Network & PC Sync (Local Wi-Fi File Sharing)
 The app provides a "Connect to PC" feature that enables you to browse and transfer files between your phone and computer over your local Wi-Fi network.
 * **Permissions used:** `INTERNET`, `ACCESS_WIFI_STATE`, `ACCESS_NETWORK_STATE`.
-* **How it works:** The app runs a temporary, local HTTP / Web server exclusively on your private local area network (LAN). All file transfers occur directly peer-to-peer between your mobile device and your computer. **No files or data are ever routed through, intercepted by, or stored on external cloud servers.**
+* **How it works:** The app runs temporary, PIN-protected local HTTP and FTP servers exclusively on your private local area network (LAN). All file transfers occur directly peer-to-peer between your mobile device and your computer. **No files or data are ever routed through, intercepted by, or stored on external cloud servers.**
 
 ### E. Phone-to-Phone (P2P) File Sharing & Location Permission Clarification
 The app supports direct, high-speed device-to-device file transfer using Wi-Fi Direct technology.
-* **Permissions used:** `NEARBY_WIFI_DEVICES` (Android 13+) and `ACCESS_FINE_LOCATION` (Android 12 and below, API ≤ 32).
+* **Permissions used:** `NEARBY_WIFI_DEVICES` (Android 13+), `CHANGE_WIFI_STATE`, and `ACCESS_FINE_LOCATION` (Android 12 and below, API ≤ 32).
 * **Important Location Clarification:** **Smart File Manager DOES NOT track, collect, record, or share your GPS or geographical location.** Under older Android operating system architecture (Android 12 and below), the Android OS technically bundled Wi-Fi Direct peer discovery and local Wi-Fi SSID scanning under the location permission group. On Android 13+, the app explicitly uses `NEARBY_WIFI_DEVICES` with the `neverForLocation` flag. The permission is used solely to discover nearby devices for direct file transfer.
 
 ### F. Storage Cleaner & Trash Bin
@@ -67,8 +67,8 @@ The app offers an optional one-time purchase ("Smart File Manager Pro") to perma
 * **Financial Data Security:** We do **not** collect, view, process, or store credit card numbers, bank account details, or payment credentials. Our app receives only an anonymous purchase verification token from Google Play to confirm your Pro status, which is saved locally on your device in secure local preferences.
 
 ### D. Analytics & Performance (Google Analytics for Firebase)
-We use **Firebase Analytics** to understand aggregated user engagement trends (such as feature popularity and navigation flow).
-* **What is collected:** Anonymous usage events (e.g., screens visited, cleanup actions initiated) paired with standard Firebase installation identifiers. This data is aggregated and does not contain personal identifying information or file contents.
+We use **Firebase Analytics** to understand aggregated user engagement trends (such as feature popularity and ad/Pro conversion metrics).
+* **What is collected:** Basic app usage and interaction events (such as ad displays, Pro upgrade interactions, and in-app promotional link clicks), along with automatically collected app lifecycle events, device/OS information, and Firebase/advertising identifiers. This data is aggregated and does not contain your personal files or file contents.
 
 ### E. Crash Reporting (Firebase Crashlytics)
 To maintain app stability and fix technical bugs, we use **Firebase Crashlytics**.
@@ -100,7 +100,7 @@ Because Smart File Manager is designed as a local-first utility, your documents,
 
 We implement industry-standard security safeguards to protect your data:
 * **Local Processing:** All file operations, hashing, and archive extractions run in local app processes.
-* **Cryptographic Standards:** Secure Vault uses AES-256 GCM encryption managed by Android Keystore.
+* **Cryptographic Standards:** Secure Vault uses AES-GCM encryption managed by Android Keystore.
 * **Network Isolation:** The PC Sync web server is bound solely to local Wi-Fi sockets and does not expose ports to the public internet.
 
 However, please be aware that no physical device or electronic storage system is completely invulnerable to loss, theft, hardware failure, or operating system compromise.
